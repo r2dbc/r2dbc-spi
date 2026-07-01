@@ -27,13 +27,13 @@ class WrappedUnitTests {
 
     @Test
     void unwrap() {
-        Person person = new Person() {
+        TerminalPerson terminalPerson = new TerminalPerson();
 
-        };
-
-        Foo foo = new Foo(person);
+        Foo foo = new Foo(terminalPerson);
         Bar bar = new Bar(foo);
         Baz baz = new Baz(bar);
+
+        assertThat(foo.unwrap(TerminalPerson.class)).isSameAs(terminalPerson);
 
         assertThat(baz.unwrap(Foo.class)).isSameAs(foo);
         assertThat(baz.unwrap(Bar.class)).isSameAs(bar);
@@ -90,6 +90,10 @@ class WrappedUnitTests {
         public Baz(Person person) {
             super(person);
         }
+    }
+
+    static class TerminalPerson implements Person {
+
     }
 
 }
