@@ -51,6 +51,9 @@ public interface Wrapped<T> {
             return (E) this;
         }
         T unwrapped = this.unwrap();
+        if (targetClass.isInstance(unwrapped)) {
+            return (E) unwrapped;
+        }
         if (!(unwrapped instanceof Wrapped)) {
             return null;
         }
