@@ -78,7 +78,7 @@ final class ConnectionUrlParserUnitTests {
     @Test
     void hasAuthentication() {
         assertThat(parseQuery("r2dbc:foo://user:password@myhost:4711")).hasDriver("foo").hasNoProtocol().hasHost("myhost").hasPort(4711).hasUser("user").hasPassword("password").hasNoDatabase();
-        assertThat(parseQuery("r2dbc:foo://user:p@ssword@myhost:4711")).hasDriver("foo").hasNoProtocol().hasHost("myhost:4711").hasUser("user").hasPassword("p@ssword").hasNoDatabase();
+        assertThat(parseQuery("r2dbc:foo://user:p@ssword@myhost:4711")).hasDriver("foo").hasNoProtocol().hasHost("myhost").hasPort(4711).hasUser("user").hasPassword("p@ssword").hasNoDatabase();
         assertThat(parseQuery("r2dbc:foo://user@myhost:4711")).hasDriver("foo").hasNoProtocol().hasHost("myhost").hasPort(4711).hasUser("user").hasNoPassword().hasNoDatabase();
         assertThat(parseQuery("r2dbc:foo://user:@myhost:4711")).hasDriver("foo").hasNoProtocol().hasHost("myhost").hasPort(4711).hasUser("user").hasNoPassword().hasNoDatabase();
         assertThat(parseQuery("r2dbc:foo://:password@myhost:4711")).hasDriver("foo").hasNoProtocol().hasHost("myhost").hasPort(4711).hasNoUser().hasPassword("password").hasNoDatabase();
@@ -93,6 +93,27 @@ final class ConnectionUrlParserUnitTests {
     void hasMultipleHostsWithAuthentication() {
         assertThat(parseQuery("r2dbc:foo://user:password@host1,host2")).hasDriver("foo").hasNoProtocol().hasHost("host1,host2").hasNoPort().hasUser("user").hasNoDatabase();
         assertThat(parseQuery("r2dbc:foo://user:password@host1:123,host2:456")).hasDriver("foo").hasNoProtocol().hasHost("host1:123,host2:456").hasNoPort().hasUser("user").hasNoDatabase();
+    }
+
+    @Test
+    void shouldParseHostNameWithUnderscore() {
+
+        // java.net.URI refuses to parse host names containing an underscore (see JDK-8019345), so these URLs fall back
+        // to extracting the host from the raw authority. The host and the port must still be told apart. See issue #155.
+        assertThat(parseQuery("r2dbc:foo://my_host")).hasDriver("foo").hasNoProtocol().hasHost("my_host").hasNoPort().hasNoDatabase();
+        assertThat(parseQuery("r2dbc:foo://my_host:5432")).hasDriver("foo").hasNoProtocol().hasHost("my_host").hasPort(5432).hasNoDatabase();
+        assertThat(parseQuery("r2dbc:foo://my_host/database")).hasDriver("foo").hasNoProtocol().hasHost("my_host").hasNoPort().hasDatabase("database");
+        assertThat(parseQuery("r2dbc:foo://my_host:5432/database?foo=bar")).hasDriver("foo").hasNoProtocol().hasHost("my_host").hasPort(5432).hasDatabase("database").hasOption("foo", "bar");
+        assertThat(parseQuery("r2dbc:foo://user:password@my_host:5432")).hasDriver("foo").hasNoProtocol().hasHost("my_host").hasPort(5432).hasUser("user").hasPassword("password").hasNoDatabase();
+    }
+
+    @Test
+    void shouldNotSplitHostWhenPartAfterColonIsNotAPort() {
+
+        // A trailing or non-numeric port does not make sense; the authority is kept as the host.
+        assertThat(parseQuery("r2dbc:foo://my_host:")).hasDriver("foo").hasNoProtocol().hasHost("my_host:").hasNoPort().hasNoDatabase();
+        assertThat(parseQuery("r2dbc:foo://my_host:abc")).hasDriver("foo").hasNoProtocol().hasHost("my_host:abc").hasNoPort().hasNoDatabase();
+        assertThat(parseQuery("r2dbc:foo://my_host:65536")).hasDriver("foo").hasNoProtocol().hasHost("my_host:65536").hasNoPort().hasNoDatabase();
     }
 
     @Test

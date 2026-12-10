@@ -131,7 +131,7 @@ abstract class ConnectionUrlParser {
                 }
             }
 
-            builder.option(ConnectionFactoryOptions.HOST, decode(authorityToUse.trim()).toString());
+            setHostAndPort(authorityToUse, builder);
         }
 
         if (uri.getPort() != -1) {
@@ -203,6 +203,62 @@ abstract class ConnectionUrlParser {
         if (password.length() != 0) {
             builder.option(ConnectionFactoryOptions.PASSWORD, password);
         }
+    }
+
+    /**
+     * Sets the {@link ConnectionFactoryOptions#HOST} option, and the {@link ConnectionFactoryOptions#PORT} option when
+     * present, based on an authority that {@link URI} could not parse into a host and a port.
+     * <p>
+     * {@link URI} rejects host names containing characters such as the underscore ({@code _}), even though RFC 3986
+     * allows them. For such authorities {@link URI#getHost()} returns {@code null} and {@link URI#getPort()} returns
+     * {@code -1}, so the host and the port must be extracted from the raw authority instead. Leaving the raw authority
+     * (including its port) as the host, as was done before, makes the driver attempt to connect to a host like
+     * {@code my_host:5432} instead of {@code my_host} on port {@code 5432}.
+     *
+     * @param authority the authority without the user information, must not be {@code null}
+     * @param builder   the {@link ConnectionFactoryOptions.Builder} to set the options on
+     */
+    private static void setHostAndPort(String authority, ConnectionFactoryOptions.Builder builder) {
+
+        String trimmed = authority.trim();
+
+        // A comma indicates a list of hosts (for example failover endpoints). This is not a single host and port, so
+        // keep the authority as it is.
+        if (trimmed.indexOf(',') != -1) {
+            builder.option(ConnectionFactoryOptions.HOST, decode(trimmed).toString());
+            return;
+        }
+
+        // A plain host, or a host and port. Extract the port only if the part after the last colon is a valid port and
+        // the host part is not empty. Bracketed IPv6 literals are parsed by URI itself and never reach this method;
+        // should one ever arrive, splitting at the last colon would still yield the correct host and port.
+        int colon = trimmed.lastIndexOf(':');
+        if (colon > 0) {
+            Integer port = parsePort(trimmed.substring(colon + 1));
+            if (port != null) {
+                builder.option(ConnectionFactoryOptions.HOST, decode(trimmed.substring(0, colon)).toString());
+                builder.option(ConnectionFactoryOptions.PORT, port);
+                return;
+            }
+        }
+
+        builder.option(ConnectionFactoryOptions.HOST, decode(trimmed).toString());
+    }
+
+    /**
+     * Parses the given value as a TCP port.
+     *
+     * @param value the value to parse, must not be {@code null}
+     * @return the parsed port, or {@code null} if the value does not represent a valid port
+     */
+    private static Integer parsePort(String value) {
+
+        if (!value.matches("\\d{1,5}")) {
+            return null;
+        }
+
+        int port = Integer.parseInt(value);
+        return port <= 65535 ? Integer.valueOf(port) : null;
     }
 
     /**
