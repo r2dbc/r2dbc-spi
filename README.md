@@ -73,7 +73,7 @@ Attach a link to your code or a compressed file containing your code.
 ## Building from Source
 
 You don't need to build from source to use R2DBC SPI (binaries in Maven Central), but if you want to try out the latest and greatest, R2DBC SPI can be easily built with the
-[maven wrapper](https://github.com/takari/maven-wrapper). You also need JDK 1.8 and Docker to run integration tests.
+[maven wrapper](https://github.com/takari/maven-wrapper). R2DBC SPI supports Java 8. Building the project requires JDK 17 or newer because the test kit uses Java 17 dependencies. You also need Docker to run integration tests.
 
 ```bash
  $ ./mvnw clean install
