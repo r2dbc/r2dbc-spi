@@ -49,7 +49,7 @@ public interface Readable {
      * @throws IndexOutOfBoundsException if {@code index} if the index is out of range (negative or equals/exceeds the number of readable objects)
      */
     @Nullable
-    default Object get(int index) {
+    default @org.jspecify.annotations.Nullable Object get(int index) {
         return get(index, Object.class);
     }
 
@@ -64,7 +64,7 @@ public interface Readable {
      * @throws IndexOutOfBoundsException if {@code index} is out of range (negative or equals/exceeds the number of readable objects)
      */
     @Nullable
-    <T> T get(int index, Class<T> type);
+    <T> @org.jspecify.annotations.Nullable T get(int index, Class<T> type);
 
     /**
      * Returns the value for a parameter using the default type mapping.  The default implementation of this method calls {@link #get(String, Class)} passing {@link Object} as the type in
@@ -76,7 +76,7 @@ public interface Readable {
      * @throws NoSuchElementException   if {@code name} is not a known readable column or out parameter
      */
     @Nullable
-    default Object get(String name) {
+    default @org.jspecify.annotations.Nullable Object get(String name) {
         return get(name, Object.class);
     }
 
@@ -91,6 +91,6 @@ public interface Readable {
      * @throws NoSuchElementException if {@code name} is not a known readable column or out parameter
      */
     @Nullable
-    <T> T get(String name, Class<T> type);
+    <T> @org.jspecify.annotations.Nullable T get(String name, Class<T> type);
 
 }

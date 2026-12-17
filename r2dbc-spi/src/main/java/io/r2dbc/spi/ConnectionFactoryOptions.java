@@ -173,7 +173,7 @@ public final class ConnectionFactoryOptions {
      * @throws IllegalArgumentException if {@code option} is {@code null}
      */
     @Nullable
-    public Object getValue(Option<?> option) {
+    public @org.jspecify.annotations.Nullable Object getValue(Option<?> option) {
         Assert.requireNonNull(option, "option must not be null");
 
         return this.options.get(option);
@@ -212,7 +212,7 @@ public final class ConnectionFactoryOptions {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(@Nullable @org.jspecify.annotations.Nullable Object o) {
         if (this == o) {
             return true;
         }

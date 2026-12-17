@@ -98,7 +98,7 @@ public final class MockRow implements Row {
             return new MockRow(this.identified, this.metadata);
         }
 
-        public Builder identified(Object identifier, Class<?> type, @Nullable Object value) {
+        public Builder identified(Object identifier, Class<?> type, @Nullable @org.jspecify.annotations.Nullable Object value) {
             Assert.requireNonNull(identifier, "identifier must not be null");
             Assert.requireNonNull(type, "type must not be null");
 
@@ -133,7 +133,7 @@ public final class MockRow implements Row {
         }
 
         @Override
-        public boolean equals(Object o) {
+        public boolean equals(@Nullable @org.jspecify.annotations.Nullable Object o) {
             if (this == o) {
                 return true;
             }

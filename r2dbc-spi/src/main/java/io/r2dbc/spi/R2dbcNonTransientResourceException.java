@@ -33,7 +33,7 @@ public class R2dbcNonTransientResourceException extends R2dbcNonTransientExcepti
      *
      * @param reason the reason for the error.  Set as the exception's message and retrieved with {@link #getMessage()}.
      */
-    public R2dbcNonTransientResourceException(@Nullable String reason) {
+    public R2dbcNonTransientResourceException(@Nullable @org.jspecify.annotations.Nullable String reason) {
         super(reason);
     }
 
@@ -44,7 +44,7 @@ public class R2dbcNonTransientResourceException extends R2dbcNonTransientExcepti
      * @param sqlState the "SQLState" string, which follows either the XOPEN SQLState conventions or the SQL:2003
      *                 conventions
      */
-    public R2dbcNonTransientResourceException(@Nullable String reason, @Nullable String sqlState) {
+    public R2dbcNonTransientResourceException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState) {
         super(reason, sqlState);
     }
 
@@ -56,7 +56,7 @@ public class R2dbcNonTransientResourceException extends R2dbcNonTransientExcepti
      *                  conventions
      * @param errorCode a vendor-specific error code representing this failure
      */
-    public R2dbcNonTransientResourceException(@Nullable String reason, @Nullable String sqlState, int errorCode) {
+    public R2dbcNonTransientResourceException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, int errorCode) {
         super(reason, sqlState, errorCode);
     }
 
@@ -70,7 +70,7 @@ public class R2dbcNonTransientResourceException extends R2dbcNonTransientExcepti
      * @param sql       the SQL statement that caused this error
      * @since 0.9
      */
-    public R2dbcNonTransientResourceException(@Nullable String reason, @Nullable String sqlState, int errorCode, @Nullable String sql) {
+    public R2dbcNonTransientResourceException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, int errorCode, @Nullable @org.jspecify.annotations.Nullable String sql) {
         super(reason, sqlState, errorCode, sql);
     }
 
@@ -85,7 +85,7 @@ public class R2dbcNonTransientResourceException extends R2dbcNonTransientExcepti
      * @param cause     the cause
      * @since 0.9
      */
-    public R2dbcNonTransientResourceException(@Nullable String reason, @Nullable String sqlState, int errorCode, @Nullable String sql, @Nullable Throwable cause) {
+    public R2dbcNonTransientResourceException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, int errorCode, @Nullable @org.jspecify.annotations.Nullable String sql, @Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         super(reason, sqlState, errorCode, sql, cause);
     }
 
@@ -98,7 +98,7 @@ public class R2dbcNonTransientResourceException extends R2dbcNonTransientExcepti
      * @param errorCode a vendor-specific error code representing this failure
      * @param cause     the cause
      */
-    public R2dbcNonTransientResourceException(@Nullable String reason, @Nullable String sqlState, int errorCode, @Nullable Throwable cause) {
+    public R2dbcNonTransientResourceException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, int errorCode, @Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         super(reason, sqlState, errorCode, cause);
     }
 
@@ -110,7 +110,7 @@ public class R2dbcNonTransientResourceException extends R2dbcNonTransientExcepti
      *                 conventions
      * @param cause    the cause
      */
-    public R2dbcNonTransientResourceException(@Nullable String reason, @Nullable String sqlState, @Nullable Throwable cause) {
+    public R2dbcNonTransientResourceException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, @Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         super(reason, sqlState, cause);
     }
 
@@ -120,7 +120,7 @@ public class R2dbcNonTransientResourceException extends R2dbcNonTransientExcepti
      * @param reason the reason for the error.  Set as the exception's message and retrieved with {@link #getMessage()}.
      * @param cause  the cause
      */
-    public R2dbcNonTransientResourceException(@Nullable String reason, @Nullable Throwable cause) {
+    public R2dbcNonTransientResourceException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         super(reason, cause);
     }
 
@@ -129,7 +129,7 @@ public class R2dbcNonTransientResourceException extends R2dbcNonTransientExcepti
      *
      * @param cause the cause
      */
-    public R2dbcNonTransientResourceException(@Nullable Throwable cause) {
+    public R2dbcNonTransientResourceException(@Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         super(cause);
     }
 

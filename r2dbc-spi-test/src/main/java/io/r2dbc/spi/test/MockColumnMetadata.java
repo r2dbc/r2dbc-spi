@@ -22,22 +22,26 @@ import io.r2dbc.spi.Type;
 
 public final class MockColumnMetadata implements ColumnMetadata {
 
-    private final Class<?> javaType;
+    @Nullable
+    private final @org.jspecify.annotations.Nullable Class<?> javaType;
 
     private final Type type;
 
     private final String name;
 
-    private final Object nativeTypeMetadata;
+    @Nullable
+    private final @org.jspecify.annotations.Nullable Object nativeTypeMetadata;
 
     private final Nullability nullability;
 
-    private final Integer precision;
+    @Nullable
+    private final @org.jspecify.annotations.Nullable Integer precision;
 
-    private final Integer scale;
+    @Nullable
+    private final @org.jspecify.annotations.Nullable Integer scale;
 
-    private MockColumnMetadata(@Nullable Class<?> javaType, Type type, String name, @Nullable Object nativeTypeMetadata, Nullability nullability, @Nullable Integer precision,
-                               @Nullable Integer scale) {
+    private MockColumnMetadata(@Nullable @org.jspecify.annotations.Nullable Class<?> javaType, Type type, String name, @Nullable @org.jspecify.annotations.Nullable Object nativeTypeMetadata, Nullability nullability, @Nullable @org.jspecify.annotations.Nullable Integer precision,
+                               @Nullable @org.jspecify.annotations.Nullable Integer scale) {
         this.javaType = javaType;
         this.type = Assert.requireNonNull(type, "type must not be null");
         this.name = Assert.requireNonNull(name, "name must not be null");
@@ -59,7 +63,8 @@ public final class MockColumnMetadata implements ColumnMetadata {
     }
 
     @Override
-    public Class<?> getJavaType() {
+    @Nullable
+    public @org.jspecify.annotations.Nullable Class<?> getJavaType() {
         return this.javaType;
     }
 
@@ -74,7 +79,8 @@ public final class MockColumnMetadata implements ColumnMetadata {
     }
 
     @Override
-    public Object getNativeTypeMetadata() {
+    @Nullable
+    public @org.jspecify.annotations.Nullable Object getNativeTypeMetadata() {
         return this.nativeTypeMetadata;
     }
 
@@ -84,12 +90,14 @@ public final class MockColumnMetadata implements ColumnMetadata {
     }
 
     @Override
-    public Integer getPrecision() {
+    @Nullable
+    public @org.jspecify.annotations.Nullable Integer getPrecision() {
         return this.precision;
     }
 
     @Override
-    public Integer getScale() {
+    @Nullable
+    public @org.jspecify.annotations.Nullable Integer getScale() {
         return this.scale;
     }
 
@@ -108,23 +116,30 @@ public final class MockColumnMetadata implements ColumnMetadata {
 
     public static final class Builder {
 
-        private Class<?> javaType;
+        @Nullable
+        private @org.jspecify.annotations.Nullable Class<?> javaType;
 
-        private Type type;
+        @Nullable
+        private @org.jspecify.annotations.Nullable Type type;
 
-        private String name;
+        @Nullable
+        private @org.jspecify.annotations.Nullable String name;
 
-        private Object nativeTypeMetadata;
+        @Nullable
+        private @org.jspecify.annotations.Nullable Object nativeTypeMetadata;
 
         private Nullability nullability = Nullability.UNKNOWN;
 
-        private Integer precision;
+        @Nullable
+        private @org.jspecify.annotations.Nullable Integer precision;
 
-        private Integer scale;
+        @Nullable
+        private @org.jspecify.annotations.Nullable Integer scale;
 
         private Builder() {
         }
 
+        @SuppressWarnings("NullAway")
         public MockColumnMetadata build() {
             return new MockColumnMetadata(this.javaType, this.type, this.name, this.nativeTypeMetadata, this.nullability, this.precision, this.scale);
         }

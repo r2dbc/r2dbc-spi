@@ -71,7 +71,8 @@ public final class IsolationLevel implements TransactionDefinition {
     }
 
     @Override
-    public <T> T getAttribute(Option<T> option) {
+    @Nullable
+    public <T> @org.jspecify.annotations.Nullable T getAttribute(Option<T> option) {
         Assert.requireNonNull(option, "option must not be null");
 
         if (option.equals(TransactionDefinition.ISOLATION_LEVEL)) {

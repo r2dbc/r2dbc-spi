@@ -34,9 +34,11 @@ public final class MockStatement implements Statement {
 
     private boolean addCalled = false;
 
-    private Map<Object, Object> current;
+    @Nullable
+    private @org.jspecify.annotations.Nullable Map<Object, Object> current;
 
-    private String[] generatedValuesColumns;
+    @Nullable
+    private String @org.jspecify.annotations.Nullable [] generatedValuesColumns;
 
     private MockStatement(Flux<Result> results) {
         this.results = Assert.requireNonNull(results, "results must not be null");
@@ -100,7 +102,8 @@ public final class MockStatement implements Statement {
         return this.bindings;
     }
 
-    public String[] getGeneratedValuesColumns() {
+    @Nullable
+    public String @org.jspecify.annotations.Nullable [] getGeneratedValuesColumns() {
         return this.generatedValuesColumns;
     }
 

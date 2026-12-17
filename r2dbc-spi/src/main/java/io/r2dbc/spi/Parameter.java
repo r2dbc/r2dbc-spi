@@ -38,7 +38,7 @@ public interface Parameter {
      * @return the value for this parameter.  Value can be {@code null}.
      */
     @Nullable
-    Object getValue();
+    @org.jspecify.annotations.Nullable Object getValue();
 
     /**
      * Marker interface to classify a parameter as input parameter. Parameters that do not implement {@link Out} default to in parameters.

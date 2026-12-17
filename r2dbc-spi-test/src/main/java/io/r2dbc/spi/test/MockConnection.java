@@ -28,9 +28,11 @@ import java.time.Duration;
 
 public final class MockConnection implements Connection {
 
-    private final MockBatch batch;
+    @Nullable
+    private final @org.jspecify.annotations.Nullable MockBatch batch;
 
-    private final MockStatement statement;
+    @Nullable
+    private final @org.jspecify.annotations.Nullable MockStatement statement;
 
     private boolean autoCommit = true;
 
@@ -40,31 +42,39 @@ public final class MockConnection implements Connection {
 
     private boolean commitTransactionCalled = false;
 
-    private String createSavepointName;
+    @Nullable
+    private @org.jspecify.annotations.Nullable String createSavepointName;
 
-    private String createStatementSql;
+    @Nullable
+    private @org.jspecify.annotations.Nullable String createStatementSql;
 
-    private String releaseSavepointName;
+    @Nullable
+    private @org.jspecify.annotations.Nullable String releaseSavepointName;
 
     private boolean rollbackTransactionCalled = false;
 
-    private String rollbackTransactionToSavepointName;
+    @Nullable
+    private @org.jspecify.annotations.Nullable String rollbackTransactionToSavepointName;
 
-    private TransactionDefinition beginTransactionDefinition;
+    @Nullable
+    private @org.jspecify.annotations.Nullable TransactionDefinition beginTransactionDefinition;
 
-    private Duration lockWaitTimeout;
+    @Nullable
+    private @org.jspecify.annotations.Nullable Duration lockWaitTimeout;
 
     private Duration statementTimeout = Duration.ZERO;
 
-    private IsolationLevel setTransactionIsolationLevelIsolationLevel;
+    @Nullable
+    private @org.jspecify.annotations.Nullable IsolationLevel setTransactionIsolationLevelIsolationLevel;
 
     private boolean valid;
 
     private boolean validateCalled;
 
-    private ValidationDepth validationDepth;
+    @Nullable
+    private @org.jspecify.annotations.Nullable ValidationDepth validationDepth;
 
-    private MockConnection(@Nullable MockBatch batch, @Nullable MockStatement statement, boolean valid) {
+    private MockConnection(@Nullable @org.jspecify.annotations.Nullable MockBatch batch, @Nullable @org.jspecify.annotations.Nullable MockStatement statement, boolean valid) {
         this.batch = batch;
         this.statement = statement;
         this.valid = valid;
@@ -131,22 +141,22 @@ public final class MockConnection implements Connection {
     }
 
     @Nullable
-    public String getCreateSavepointName() {
+    public @org.jspecify.annotations.Nullable String getCreateSavepointName() {
         return this.createSavepointName;
     }
 
     @Nullable
-    public String getCreateStatementSql() {
+    public @org.jspecify.annotations.Nullable String getCreateStatementSql() {
         return this.createStatementSql;
     }
 
     @Nullable
-    public String getReleaseSavepointName() {
+    public @org.jspecify.annotations.Nullable String getReleaseSavepointName() {
         return this.releaseSavepointName;
     }
 
     @Nullable
-    public String getRollbackTransactionToSavepointName() {
+    public @org.jspecify.annotations.Nullable String getRollbackTransactionToSavepointName() {
         return this.rollbackTransactionToSavepointName;
     }
 
@@ -155,18 +165,20 @@ public final class MockConnection implements Connection {
         return MockConnectionMetadata.INSTANCE;
     }
 
-    public TransactionDefinition getBeginTransactionDefinition() {
+    @Nullable
+    public @org.jspecify.annotations.Nullable TransactionDefinition getBeginTransactionDefinition() {
         return this.beginTransactionDefinition;
     }
 
     @Nullable
+    @SuppressWarnings("NullAway")
     @Override
-    public IsolationLevel getTransactionIsolationLevel() {
+    public @org.jspecify.annotations.Nullable IsolationLevel getTransactionIsolationLevel() {
         return this.setTransactionIsolationLevelIsolationLevel;
     }
 
     @Nullable
-    public ValidationDepth getValidationDepth() {
+    public @org.jspecify.annotations.Nullable ValidationDepth getValidationDepth() {
         return this.validationDepth;
     }
 
@@ -220,7 +232,7 @@ public final class MockConnection implements Connection {
     }
 
     @Nullable
-    public Duration getLockWaitTimeout() {
+    public @org.jspecify.annotations.Nullable Duration getLockWaitTimeout() {
         return this.lockWaitTimeout;
     }
 
@@ -277,9 +289,11 @@ public final class MockConnection implements Connection {
 
     public static final class Builder {
 
-        private MockBatch batch;
+        @Nullable
+        private @org.jspecify.annotations.Nullable MockBatch batch;
 
-        private MockStatement statement;
+        @Nullable
+        private @org.jspecify.annotations.Nullable MockStatement statement;
 
         private boolean valid;
 

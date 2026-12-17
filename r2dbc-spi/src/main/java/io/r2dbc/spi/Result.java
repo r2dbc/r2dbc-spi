@@ -173,7 +173,7 @@ public interface Result {
          * @return the SQLState
          */
         @Nullable
-        String sqlState();
+        @org.jspecify.annotations.Nullable String sqlState();
 
         /**
          * Returns the message text.

@@ -44,7 +44,7 @@ public interface Wrapped<T> {
      */
     @Nullable
     @SuppressWarnings("unchecked")
-    default <E> E unwrap(Class<E> targetClass) {
+    default <E> @org.jspecify.annotations.Nullable E unwrap(Class<E> targetClass) {
         Assert.requireNonNull(targetClass, "targetClass must not be null");
 
         if (targetClass.isInstance(this)) {

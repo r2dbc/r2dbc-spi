@@ -19,5 +19,8 @@
  */
 
 @NonNullApi
+@NullMarked
 package io.r2dbc.spi.test;
+
+import org.jspecify.annotations.NullMarked;
 

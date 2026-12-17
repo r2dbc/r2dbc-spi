@@ -45,6 +45,10 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
             <scope>test</scope>
@@ -68,6 +72,9 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
                     <release>8</release>
+                    <compilerArgs combine.children="append">
+                        <arg>-Xlint:-classfile</arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
             <plugin>

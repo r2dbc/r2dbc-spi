@@ -39,7 +39,7 @@ public interface ReadableMetadata {
      * @see OutParameters#get
      */
     @Nullable
-    default Class<?> getJavaType() {
+    default @org.jspecify.annotations.Nullable Class<?> getJavaType() {
         return null;
     }
 
@@ -69,7 +69,7 @@ public interface ReadableMetadata {
      * @return the native type descriptor that potentially exposes more metadata or {@code null} if no native type descriptor is available.
      */
     @Nullable
-    default Object getNativeTypeMetadata() {
+    default @org.jspecify.annotations.Nullable Object getNativeTypeMetadata() {
         return null;
     }
 
@@ -102,7 +102,7 @@ public interface ReadableMetadata {
      * @return the precision or {@code null} if the precision is not available.
      */
     @Nullable
-    default Integer getPrecision() {
+    default @org.jspecify.annotations.Nullable Integer getPrecision() {
         return null;
     }
 
@@ -118,7 +118,7 @@ public interface ReadableMetadata {
      * @return the scale or {@code null} if the scale is not available.
      */
     @Nullable
-    default Integer getScale() {
+    default @org.jspecify.annotations.Nullable Integer getScale() {
         return null;
     }
 

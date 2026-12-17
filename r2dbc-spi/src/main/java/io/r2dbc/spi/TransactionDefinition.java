@@ -57,6 +57,6 @@ public interface TransactionDefinition {
      * @throws IllegalArgumentException if {@code name} or {@code type} is {@code null}
      */
     @Nullable
-    <T> T getAttribute(Option<T> option);
+    <T> @org.jspecify.annotations.Nullable T getAttribute(Option<T> option);
 
 }

@@ -286,7 +286,7 @@ abstract class ConnectionUrlParser {
         return (encoded ? sb : s);
     }
 
-    private static boolean hasText(@Nullable String s) {
+    private static boolean hasText(@Nullable @org.jspecify.annotations.Nullable String s) {
         return s != null && !s.isEmpty();
     }
 
@@ -374,7 +374,7 @@ abstract class ConnectionUrlParser {
          * @throws IllegalStateException if parsing is already {@link #isFinished() finished}
          */
         @Nullable
-        CharSequence parseValue() {
+        @org.jspecify.annotations.Nullable CharSequence parseValue() {
             if (this.state.isFinished()) {
                 throw new IllegalStateException("Parsing is finished");
             }

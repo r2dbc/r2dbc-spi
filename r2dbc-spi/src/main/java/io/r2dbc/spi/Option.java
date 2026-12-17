@@ -86,7 +86,7 @@ public final class Option<T> {
      */
     @Nullable
     @SuppressWarnings("unchecked")
-    public T cast(@Nullable Object obj) {
+    public @org.jspecify.annotations.Nullable T cast(@Nullable @org.jspecify.annotations.Nullable Object obj) {
 
         if (obj == null) {
             return null;
@@ -113,7 +113,7 @@ public final class Option<T> {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(@Nullable @org.jspecify.annotations.Nullable Object o) {
         if (this == o) {
             return true;
         }

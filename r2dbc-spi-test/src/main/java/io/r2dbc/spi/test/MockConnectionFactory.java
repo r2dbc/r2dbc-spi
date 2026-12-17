@@ -22,9 +22,10 @@ import reactor.core.publisher.Mono;
 
 public final class MockConnectionFactory implements ConnectionFactory {
 
-    private final Mono<Connection> connection;
+    @Nullable
+    private final @org.jspecify.annotations.Nullable Mono<Connection> connection;
 
-    private MockConnectionFactory(@Nullable Mono<Connection> connection) {
+    private MockConnectionFactory(@Nullable @org.jspecify.annotations.Nullable Mono<Connection> connection) {
         this.connection = connection;
     }
 
@@ -59,7 +60,8 @@ public final class MockConnectionFactory implements ConnectionFactory {
 
     public static final class Builder {
 
-        private Connection connection;
+        @Nullable
+        private @org.jspecify.annotations.Nullable Connection connection;
 
         private Builder() {
         }

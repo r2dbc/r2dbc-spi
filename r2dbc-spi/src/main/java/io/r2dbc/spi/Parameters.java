@@ -70,7 +70,7 @@ public final class Parameters {
      * @return the in parameter.
      * @throws IllegalArgumentException if {@code type} is {@code null}.
      */
-    public static Parameter in(Type type, @Nullable Object value) {
+    public static Parameter in(Type type, @Nullable @org.jspecify.annotations.Nullable Object value) {
         Assert.requireNonNull(type, "Type must not be null");
         return new InParameter(type, value);
     }
@@ -143,7 +143,7 @@ public final class Parameters {
      * @return the in/out parameter.
      * @throws IllegalArgumentException if {@code type} is {@code null}.
      */
-    public static Parameter inOut(Type type, @Nullable Object value) {
+    public static Parameter inOut(Type type, @Nullable @org.jspecify.annotations.Nullable Object value) {
         Assert.requireNonNull(type, "Type must not be null");
         return new InOutParameter(type, value);
     }
@@ -153,9 +153,9 @@ public final class Parameters {
         private final Type type;
 
         @Nullable
-        private final Object value;
+        private final @org.jspecify.annotations.Nullable Object value;
 
-        public DefaultParameter(Type type, @Nullable Object value) {
+        public DefaultParameter(Type type, @Nullable @org.jspecify.annotations.Nullable Object value) {
             this.type = type;
             this.value = value;
         }
@@ -166,12 +166,13 @@ public final class Parameters {
         }
 
         @Override
-        public Object getValue() {
+        @Nullable
+        public @org.jspecify.annotations.Nullable Object getValue() {
             return this.value;
         }
 
         @Override
-        public boolean equals(Object o) {
+        public boolean equals(@Nullable @org.jspecify.annotations.Nullable Object o) {
             if (this == o) {
                 return true;
             }
@@ -198,7 +199,7 @@ public final class Parameters {
 
     private static class InParameter extends DefaultParameter implements Parameter.In {
 
-        public InParameter(Type type, @Nullable Object value) {
+        public InParameter(Type type, @Nullable @org.jspecify.annotations.Nullable Object value) {
             super(type, value);
         }
 
@@ -210,7 +211,7 @@ public final class Parameters {
         }
 
         @Override
-        public boolean equals(Object o) {
+        public boolean equals(@Nullable @org.jspecify.annotations.Nullable Object o) {
             return o instanceof In && !(o instanceof Out) && super.equals(o);
         }
 
@@ -230,7 +231,7 @@ public final class Parameters {
         }
 
         @Override
-        public boolean equals(Object o) {
+        public boolean equals(@Nullable @org.jspecify.annotations.Nullable Object o) {
             return o instanceof Out && !(o instanceof In) && super.equals(o);
         }
 
@@ -238,7 +239,7 @@ public final class Parameters {
 
     private static class InOutParameter extends DefaultParameter implements Parameter.In, Parameter.Out {
 
-        public InOutParameter(Type type, @Nullable Object value) {
+        public InOutParameter(Type type, @Nullable @org.jspecify.annotations.Nullable Object value) {
             super(type, value);
         }
 
@@ -250,7 +251,7 @@ public final class Parameters {
         }
 
         @Override
-        public boolean equals(Object o) {
+        public boolean equals(@Nullable @org.jspecify.annotations.Nullable Object o) {
             return o instanceof In && o instanceof Out && super.equals(o);
         }
 
@@ -275,7 +276,7 @@ public final class Parameters {
         }
 
         @Override
-        public boolean equals(Object o) {
+        public boolean equals(@Nullable @org.jspecify.annotations.Nullable Object o) {
             if (this == o) {
                 return true;
             }

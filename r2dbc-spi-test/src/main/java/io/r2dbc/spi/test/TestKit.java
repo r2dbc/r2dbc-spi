@@ -106,7 +106,7 @@ public interface TestKit<T> {
      * @return the result value.
      */
     @Nullable
-    default Object extractColumn(Row row) {
+    default @org.jspecify.annotations.Nullable Object extractColumn(Row row) {
         return row.get("test_value");
     }
 
@@ -119,7 +119,7 @@ public interface TestKit<T> {
      * @return the result value.
      */
     @Nullable
-    default <V> V extractColumn(Row row, Class<V> type) {
+    default <V> @org.jspecify.annotations.Nullable V extractColumn(Row row, Class<V> type) {
         return row.get("test_value", type);
     }
 
@@ -311,6 +311,7 @@ public interface TestKit<T> {
     }
 
     @Test
+    @SuppressWarnings("NullAway")
     default void bindFails() {
         Flux.usingWhen(getConnectionFactory().create(),
                 connection -> {
@@ -386,6 +387,7 @@ public interface TestKit<T> {
     }
 
     @Test
+    @SuppressWarnings("NullAway")
     default void bindNullFails() {
         Flux.usingWhen(getConnectionFactory().create(),
                 connection -> {
@@ -610,6 +612,7 @@ public interface TestKit<T> {
     }
 
     @Test
+    @SuppressWarnings("NullAway")
     default void createStatementFails() {
 
         Flux.usingWhen(getConnectionFactory().create(),
@@ -740,6 +743,7 @@ public interface TestKit<T> {
     }
 
     @Test
+    @SuppressWarnings("NullAway")
     default void returnGeneratedValuesFails() {
 
         Flux.usingWhen(getConnectionFactory().create(),

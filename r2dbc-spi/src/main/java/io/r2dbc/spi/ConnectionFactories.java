@@ -102,7 +102,7 @@ public final class ConnectionFactories {
      * @throws IllegalArgumentException if {@code connectionSpecification} is {@code null}
      */
     @Nullable
-    public static ConnectionFactory find(ConnectionFactoryOptions connectionFactoryOptions) {
+    public static @org.jspecify.annotations.Nullable ConnectionFactory find(ConnectionFactoryOptions connectionFactoryOptions) {
         Assert.requireNonNull(connectionFactoryOptions, "connectionFactoryOptions must not be null");
 
         for (ConnectionFactoryProvider provider : loadProviders()) {

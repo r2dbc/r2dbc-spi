@@ -24,10 +24,10 @@ public abstract class R2dbcException extends RuntimeException {
     private final int errorCode;
 
     @Nullable
-    private final String sqlState;
+    private final @org.jspecify.annotations.Nullable String sqlState;
 
     @Nullable
-    private final String sql;
+    private final @org.jspecify.annotations.Nullable String sql;
 
     /**
      * Creates a new {@link R2dbcException}.
@@ -41,7 +41,7 @@ public abstract class R2dbcException extends RuntimeException {
      *
      * @param reason the reason for the error.  Set as the exception's message and retrieved with {@link #getMessage()}.
      */
-    public R2dbcException(@Nullable String reason) {
+    public R2dbcException(@Nullable @org.jspecify.annotations.Nullable String reason) {
         this(reason, (String) null);
     }
 
@@ -52,7 +52,7 @@ public abstract class R2dbcException extends RuntimeException {
      * @param sqlState the "SQLState" string, which follows either the XOPEN SQLState conventions or the SQL:2003
      *                 conventions
      */
-    public R2dbcException(@Nullable String reason, @Nullable String sqlState) {
+    public R2dbcException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState) {
         this(reason, sqlState, 0);
     }
 
@@ -64,7 +64,7 @@ public abstract class R2dbcException extends RuntimeException {
      *                  conventions
      * @param errorCode a vendor-specific error code representing this failure
      */
-    public R2dbcException(@Nullable String reason, @Nullable String sqlState, int errorCode) {
+    public R2dbcException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, int errorCode) {
         this(reason, sqlState, errorCode, null, null);
     }
 
@@ -78,7 +78,7 @@ public abstract class R2dbcException extends RuntimeException {
      * @param sql       the SQL statement that caused this error
      * @since 0.9
      */
-    public R2dbcException(@Nullable String reason, @Nullable String sqlState, int errorCode, @Nullable String sql) {
+    public R2dbcException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, int errorCode, @Nullable @org.jspecify.annotations.Nullable String sql) {
         this(reason, sqlState, errorCode, sql, null);
     }
 
@@ -93,7 +93,7 @@ public abstract class R2dbcException extends RuntimeException {
      * @param cause     the cause
      * @since 0.9
      */
-    public R2dbcException(@Nullable String reason, @Nullable String sqlState, int errorCode, @Nullable String sql, @Nullable Throwable cause) {
+    public R2dbcException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, int errorCode, @Nullable @org.jspecify.annotations.Nullable String sql, @Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         super(reason, cause);
         this.sqlState = sqlState;
         this.errorCode = errorCode;
@@ -109,7 +109,7 @@ public abstract class R2dbcException extends RuntimeException {
      * @param errorCode a vendor-specific error code representing this failure
      * @param cause     the cause
      */
-    public R2dbcException(@Nullable String reason, @Nullable String sqlState, int errorCode, @Nullable Throwable cause) {
+    public R2dbcException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, int errorCode, @Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         this(reason, sqlState, errorCode, null, cause);
     }
 
@@ -121,7 +121,7 @@ public abstract class R2dbcException extends RuntimeException {
      *                 conventions
      * @param cause    the cause
      */
-    public R2dbcException(@Nullable String reason, @Nullable String sqlState, @Nullable Throwable cause) {
+    public R2dbcException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable String sqlState, @Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         this(reason, sqlState, 0, cause);
     }
 
@@ -131,7 +131,7 @@ public abstract class R2dbcException extends RuntimeException {
      * @param reason the reason for the error.  Set as the exception's message and retrieved with {@link #getMessage()}.
      * @param cause  the cause
      */
-    public R2dbcException(@Nullable String reason, @Nullable Throwable cause) {
+    public R2dbcException(@Nullable @org.jspecify.annotations.Nullable String reason, @Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         this(reason, null, cause);
     }
 
@@ -140,7 +140,7 @@ public abstract class R2dbcException extends RuntimeException {
      *
      * @param cause the cause
      */
-    public R2dbcException(@Nullable Throwable cause) {
+    public R2dbcException(@Nullable @org.jspecify.annotations.Nullable Throwable cause) {
         this(null, cause);
     }
 
@@ -159,7 +159,7 @@ public abstract class R2dbcException extends RuntimeException {
      * @return the SQLState
      */
     @Nullable
-    public final String getSqlState() {
+    public final @org.jspecify.annotations.Nullable String getSqlState() {
         return this.sqlState;
     }
 
@@ -170,7 +170,7 @@ public abstract class R2dbcException extends RuntimeException {
      * @since 0.9
      */
     @Nullable
-    public final String getSql() {
+    public final @org.jspecify.annotations.Nullable String getSql() {
         return this.sql;
     }
 

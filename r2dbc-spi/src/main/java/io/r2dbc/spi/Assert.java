@@ -49,7 +49,7 @@ abstract class Assert {
      * @return {@code t} if not {@code null}
      * @throws IllegalArgumentException if {@code t} is {code null}
      */
-    static <T> T requireNonNull(@Nullable T t, String message) {
+    static <T> T requireNonNull(@Nullable @org.jspecify.annotations.Nullable T t, String message) {
         if (t == null) {
             throw new IllegalArgumentException(message);
         }
