@@ -42,7 +42,7 @@
         <assertj.version>3.27.7</assertj.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <reactive-streams.version>1.0.3</reactive-streams.version>
+        <reactive-streams.version>1.0.4</reactive-streams.version>
         <reactor.version>Dysprosium-SR25</reactor.version>
     </properties>
 
