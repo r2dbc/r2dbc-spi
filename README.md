@@ -1,4 +1,4 @@
-# Reactive Relational Database Connectivity Service Provider Interface (R2DBC SPI) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.r2dbc/r2dbc-spi/badge.svg)](https://maven-badges.herokuapp.com/maven-central/io.r2dbc/r2dbc-spi)
+# Reactive Relational Database Connectivity Service Provider Interface (R2DBC SPI) ![Maven Central](https://img.shields.io/maven-central/v/io.r2dbc/r2dbc-spi)
 
 The Reactive Relational Database Connectivity (R2DBC) project brings reactive programming APIs to relational databases. R2DBC is a [Reactive Foundation](https://reactive.foundation) project.
 
@@ -56,6 +56,8 @@ Having trouble with R2DBC? We'd love to help!
   You can also chat with the community on [Gitter](https://gitter.im/r2dbc/r2dbc).
 * Report bugs with R2DBC SPI at [github.com/r2dbc/r2dbc-spi/issues](https://github.com/r2dbc/r2dbc-spi/issues).
 
+Use [R2DBC PGP public keys](https://r2dbc.io/gpg-keys/) to verify artifact signatures.
+
 ## Reporting Issues
 
 R2DBC uses GitHub as issue tracking system to record bugs and feature requests. 
@@ -81,45 +83,12 @@ If you want to build with the regular `mvn` command, you will need [Maven v3.5.0
 
 _Also see [CONTRIBUTING.adoc](https://github.com/r2dbc/.github/blob/main/CONTRIBUTING.adoc) if you wish to submit pull requests. Commits require `Signed-off-by` (`git commit -s`) to ensure [Developer Certificate of Origin](https://developercertificate.org/)._
 
-## Staging to Maven Central
+## Publishing to Maven Central
 
-To stage a release to Maven Central, you need to create a release tag (release version) that contains the desired state and version numbers.
-
-To do that, run:
-
-```bash
-$ ci/create-release.sh <github issue> <new-release-version> <next-snapshot-version>
-```
-
-For example, to release `0.9.0.RELEASE` against GitHub issue #200, and then continue onto `0.9.1.BUILD-SNAPSHOT`, you'd run this:
-
-```bash
-$ ci/create-release.sh 200 0.9.0.RELEASE 0.9.1.BUILD-SNAPSHOT
-```
-
-This script will bump all the POM files to `0.9.0.RELEASE`, apply a tag (`v0.9.0.RELEASE`), and then bump the version _again_ to `0.9.1.BUILD-SNAPHOT`.
-
-From here, you can switch over to the release branch and use that tag.
-
-```bash
-$ git checkout release-0.x
-$ git reset --hard v0.9.0.RELEASE
-$ <do any local testing you want>
-$ git push --force
-```
-
-This will trigger GitHub to start a Maven staging build (see `build-and-deploy-to-maven-central.sh`).
-
-NOTE: Everything is staged. Nothing is released. You still have the ability to verify and rollback if something is wrong.
-
-Once you have verified everything on Maven Central, closed, and released, switch back and push the `main` branch.
-
-```bash
-$ git checkout main
-$ git push
-$ git push --tags
-```
-
+To publish a release to Maven Central, you need to create a release tag (release version) that contains the desired
+state and version numbers
+(`mvn versions:set versions:commit -q -o -DgenerateBackupPoms=false -DnewVersion=x.y.z.(RELEASE|Mnnn|RCnnn`). This push
+will trigger a Maven build (see `build-and-deploy-to-maven-central.sh`).
 
 ## License
 This project is released under version 2.0 of the [Apache License][l].

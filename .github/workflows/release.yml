@@ -1,11 +1,13 @@
 # This workflow will build a Java project with Maven
 # For more information see: https://help.github.com/actions/language-and-framework-guides/building-and-testing-java-with-maven
 
-name: Stage release to Maven Central
+name: Publish release to Maven Central
 
 on:
   push:
-    branches: [ release-0.x ]
+    branches: [ release ]
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+.RELEASE'
 
 jobs:
   release:
@@ -16,7 +18,7 @@ jobs:
     - name: Set up Java
       uses: actions/setup-java@v5
       with:
-        java-version: 24
+        java-version: 25
         distribution: temurin
     - name: Initialize Maven Version
       run: ./mvnw -q org.apache.maven.plugins:maven-help-plugin:2.1.1:evaluate -Dexpression=project.version

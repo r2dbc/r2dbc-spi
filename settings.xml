@@ -4,7 +4,7 @@
 
 	<servers>
 		<server>
-			<id>central</id>
+			<id>sonatype-central</id>
 			<username>${env.CENTRAL_TOKEN_USERNAME}</username>
 			<password>${env.CENTRAL_TOKEN_PASSWORD}</password>
 		</server>
