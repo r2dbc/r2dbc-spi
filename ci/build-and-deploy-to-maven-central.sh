@@ -12,12 +12,7 @@ fi
 
 if [[ $VERSION =~ [^(\d+\.)+(RC(\d+)|M(\d+)|RELEASE)$] ]] ; then
 
-  #
-  # Prepare GPG Key is expected to be in base64
-  # Exported with gpg -a --export-secret-keys "your@email" | base64 > gpg.base64
-  #
-  printf "$GPG_KEY_BASE64" | base64 --decode > gpg.asc
-  echo ${GPG_PASSPHRASE} | gpg --batch --yes --passphrase-fd 0 --import gpg.asc
+  printf '%s' "$GPG_PRIVATE_SUBKEY" | gpg --batch --yes --import
   gpg -k
 
   #
@@ -29,7 +24,7 @@ if [[ $VERSION =~ [^(\d+\.)+(RC(\d+)|M(\d+)|RELEASE)$] ]] ; then
       -s settings.xml \
       -Pcentral \
       -Dmaven.test.skip=true \
-      -Dgpg.passphrase=${GPG_PASSPHRASE} \
+      -Dgpg.keyname="$GPG_SUBKEYID" \
       clean deploy -B
 else
 
