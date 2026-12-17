@@ -1,5 +1,5 @@
 /*
- * Copyright 2017-2022 the original author or authors.
+ * Copyright 2017-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,6 +33,7 @@ import java.lang.annotation.Target;
  * <p>
  * Can be used in association with {@code NonNullApi} or {@code @NonNullFields} to override the default non-nullable semantic to nullable.
  *
+ * @deprecated since 1.0.1, use {@link org.jspecify.annotations.Nullable} instead.
  * @see NonNullApi
  */
 @Target({ElementType.METHOD, ElementType.PARAMETER, ElementType.FIELD})
@@ -40,6 +41,7 @@ import java.lang.annotation.Target;
 @Documented
 @Nonnull(when = When.MAYBE)
 @TypeQualifierNickname
+@Deprecated
 @interface Nullable {
 
 }

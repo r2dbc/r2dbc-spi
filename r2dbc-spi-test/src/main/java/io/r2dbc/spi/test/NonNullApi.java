@@ -1,5 +1,5 @@
 /*
- * Copyright 2017-2022 the original author or authors.
+ * Copyright 2017-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,6 +31,7 @@ import java.lang.annotation.Target;
  * <p>
  * Should be used at package level in association with {@link Nullable} annotations at parameter and return value level.
  *
+ * @deprecated since 1.0.1, use {@link org.jspecify.annotations.NullMarked} instead.
  * @see Nullable
  */
 @Target(ElementType.PACKAGE)
@@ -38,6 +39,7 @@ import java.lang.annotation.Target;
 @Documented
 @Nonnull
 @TypeQualifierDefault({ElementType.METHOD, ElementType.PARAMETER})
+@Deprecated
 @interface NonNullApi {
 
 }
