@@ -1,4 +1,4 @@
-# Reactive Relational Database Connectivity Service Provider Interface (R2DBC SPI) ![Maven Central](https://img.shields.io/maven-central/v/io.r2dbc/r2dbc-spi)
+# Reactive Relational Database Connectivity Service Provider Interface (R2DBC SPI) [![Maven Central](https://img.shields.io/maven-central/v/io.r2dbc/r2dbc-spi)](https://central.sonatype.com/artifact/io.r2dbc/r2dbc-spi)
 
 The Reactive Relational Database Connectivity (R2DBC) project brings reactive programming APIs to relational databases. R2DBC is a [Reactive Foundation](https://reactive.foundation) project.
 
@@ -79,18 +79,16 @@ You don't need to build from source to use R2DBC SPI (binaries in Maven Central)
  $ ./mvnw clean install
 ```
 
-If you want to build with the regular `mvn` command, you will need [Maven v3.5.0 or above](https://maven.apache.org/run-maven/index.html).
+If you want to build with the regular `mvn` command, you will need [Maven v3.10.0 or above](https://maven.apache.org/run-maven/index.html).
 
 _Also see [CONTRIBUTING.adoc](https://github.com/r2dbc/.github/blob/main/CONTRIBUTING.adoc) if you wish to submit pull requests. Commits require `Signed-off-by` (`git commit -s`) to ensure [Developer Certificate of Origin](https://developercertificate.org/)._
 
 ## Publishing to Maven Central
 
-To publish a release to Maven Central, you need to create a release tag (release version) that contains the desired
-state and version numbers
-(`mvn versions:set versions:commit -q -o -DgenerateBackupPoms=false -DnewVersion=x.y.z.(RELEASE|Mnnn|RCnnn`). This push
-will trigger a Maven build (see `build-and-deploy-to-maven-central.sh`).
+Set the project version to `x.y.z.RELEASE` and push the matching `vx.y.z.RELEASE` tag to publish to Maven Central.
+Pushing to the `release` branch also triggers publication and supports milestone and release candidate versions.
+
 
 ## License
-This project is released under version 2.0 of the [Apache License][l].
 
-[l]: https://www.apache.org/licenses/LICENSE-2.0
+R2DBC MSSQL is Open Source software released under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0.html).

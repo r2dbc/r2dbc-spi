@@ -17,7 +17,7 @@ jobs:
                 - os: ubuntu-latest
                   mvn: ./mvnw
                 - os: windows-latest
-                  mvn: mvn
+                  mvn: ./mvnw.cmd
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Set up Java
@@ -26,7 +26,11 @@ jobs:
         java-version: 27
         distribution: temurin
         cache: maven
-    - name: Build with Maven
+    - name: Verify with Maven
+      if: runner.os == 'Windows'
+      run: ${{ matrix.mvn }} -B verify -D skipITs
+    - name: Deploy with Maven
+      if: runner.os == 'Linux'
       env:
         CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
         CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
